@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["address"],
+  "properties": {
+    "address": {
+      "type": "string",
+      "title": { "en": "The team's address", "fr": "L'adresse de l'équipe" },
+      "format": "email",
+      "maxLength": 254
+    },
+    "account": {
+      "type": "oauth",
+      "providers": ["microsoft", "google"],
+      "account": "address",
+      "title": { "en": "Microsoft 365 or Google Workspace", "fr": "Microsoft 365 ou Google Workspace" },
+      "description": {
+        "en": "Sign in as the team's address. For any other provider, type its password below.",
+        "fr": "Connectez-vous avec l'adresse de l'équipe. Pour tout autre fournisseur, tapez son mot de passe ci-dessous."
+      }
+    },
+    "password": {
+      "type": "string",
+      "title": { "en": "Password of this mailbox", "fr": "Mot de passe de cette boîte" },
+      "description": {
+        "en": "Not needed once you signed in. Some providers ask for a password made for an application.",
+        "fr": "Inutile si vous vous êtes connecté. Certains fournisseurs demandent un mot de passe d'application."
+      },
+      "secret": true,
+      "maxLength": 200
+    },
+    "imapHost": {
+      "type": "string",
+      "title": { "en": "Mail server (IMAP)", "fr": "Serveur de messagerie (IMAP)" },
+      "description": {
+        "en": "Leave it empty for a common provider: it is found from the address.",
+        "fr": "Laissez vide pour un fournisseur courant : il est trouvé à partir de l'adresse."
+      },
+      "maxLength": 200
+    },
+    "smtpHost": {
+      "type": "string",
+      "title": { "en": "Server for the answers (SMTP)", "fr": "Serveur pour les réponses (SMTP)" },
+      "description": {
+        "en": "Leave it empty for a common provider: it is found from the address.",
+        "fr": "Laissez vide pour un fournisseur courant : il est trouvé à partir de l'adresse."
+      },
+      "maxLength": 200
+    },
+    "folder": {
+      "type": "string",
+      "title": { "en": "Folder to read", "fr": "Dossier à lire" },
+      "description": { "en": "INBOX when empty.", "fr": "INBOX si vide." },
+      "maxLength": 200
+    },
+    "ownerId": {
+      "type": "string",
+      "title": { "en": "Who gets the new cards", "fr": "Qui reçoit les nouvelles cartes" },
+      "description": { "en": "Nobody when empty.", "fr": "Personne si vide." },
+      "format": "member"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+*_test.go
+testdata
+*.md
+LICENSE
+Makefile
+.git
+.github
+compose.yml
+Dockerfile

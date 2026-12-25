@@ -1,0 +1,8 @@
+/.idea/
+.DS_Store
+go.work
+go.work.sum
+.env
+/office-ext-shared-inbox
+/shared-inbox
+/extension.zip

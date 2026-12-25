@@ -1,0 +1,348 @@
+{
+ "key": "ctoup_inbox_thread",
+ "version": "1.1.0",
+ "name": {
+  "en": "Email",
+  "fr": "Email"
+ },
+ "description": {
+  "en": "The conversation by email, on its card: read it and answer.",
+  "fr": "La conversation par email, sur sa carte : lisez et répondez."
+ },
+ "icon": "mail",
+ "surfaces": [
+  "card_panel"
+ ],
+ "elements": {
+  "first": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "n",
+    "at",
+    "from",
+    "subject",
+    "text"
+   ],
+   "properties": {
+    "type": {
+     "const": "first"
+    },
+    "n": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "at": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "from": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "address"
+     ],
+     "properties": {
+      "name": {
+       "type": "string",
+       "maxLength": 200
+      },
+      "address": {
+       "type": "string",
+       "maxLength": 254
+      }
+     }
+    },
+    "replyTo": {
+     "type": "string",
+     "maxLength": 254
+    },
+    "messageId": {
+     "type": "string",
+     "maxLength": 998
+    },
+    "subject": {
+     "type": "string",
+     "maxLength": 500
+    },
+    "text": {
+     "type": "string",
+     "maxLength": 100000
+    },
+    "cut": {
+     "type": "boolean"
+    },
+    "tooLarge": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "files": {
+     "type": "array",
+     "maxItems": 50,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "name",
+       "size"
+      ],
+      "properties": {
+       "name": {
+        "type": "string",
+        "maxLength": 200
+       },
+       "size": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "left": {
+        "enum": [
+         "too_many",
+         "too_large",
+         "type",
+         "empty",
+         "unreadable",
+         "small_image",
+         "storage",
+         "files_off"
+        ]
+       }
+      }
+     }
+    },
+    "moreFiles": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "author": {
+     "type": "string",
+     "maxLength": 80
+    }
+   }
+  },
+  "message": {
+   "type": "object",
+   "notifies": "owner",
+   "mark": {
+    "en": "New reply",
+    "fr": "Nouvelle réponse"
+   },
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "n",
+    "at",
+    "from",
+    "subject",
+    "text"
+   ],
+   "properties": {
+    "type": {
+     "const": "message"
+    },
+    "n": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "at": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "from": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "address"
+     ],
+     "properties": {
+      "name": {
+       "type": "string",
+       "maxLength": 200
+      },
+      "address": {
+       "type": "string",
+       "maxLength": 254
+      }
+     }
+    },
+    "replyTo": {
+     "type": "string",
+     "maxLength": 254
+    },
+    "messageId": {
+     "type": "string",
+     "maxLength": 998
+    },
+    "subject": {
+     "type": "string",
+     "maxLength": 500
+    },
+    "text": {
+     "type": "string",
+     "maxLength": 100000
+    },
+    "cut": {
+     "type": "boolean"
+    },
+    "tooLarge": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "files": {
+     "type": "array",
+     "maxItems": 50,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "name",
+       "size"
+      ],
+      "properties": {
+       "name": {
+        "type": "string",
+        "maxLength": 200
+       },
+       "size": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "left": {
+        "enum": [
+         "too_many",
+         "too_large",
+         "type",
+         "empty",
+         "unreadable",
+         "small_image",
+         "storage",
+         "files_off"
+        ]
+       }
+      }
+     }
+    },
+    "moreFiles": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "author": {
+     "type": "string",
+     "maxLength": 80
+    }
+   }
+  },
+  "older": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "count"
+   ],
+   "properties": {
+    "type": {
+     "const": "older"
+    },
+    "count": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "author": {
+     "type": "string",
+     "maxLength": 80
+    }
+   }
+  },
+  "answer": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "text",
+    "to",
+    "status"
+   ],
+   "properties": {
+    "type": {
+     "const": "answer"
+    },
+    "text": {
+     "type": "string",
+     "maxLength": 40000
+    },
+    "to": {
+     "type": "string",
+     "maxLength": 254
+    },
+    "status": {
+     "enum": [
+      "draft",
+      "to_send",
+      "sending",
+      "sent",
+      "failed"
+     ]
+    },
+    "reason": {
+     "enum": [
+      "",
+      "agent",
+      "changed",
+      "address",
+      "no_address",
+      "empty",
+      "too_long",
+      "hour",
+      "day",
+      "login",
+      "certificate",
+      "recipient",
+      "refused",
+      "unreachable",
+      "waiting",
+      "late",
+      "unknown",
+      "settings",
+      "version"
+     ]
+    },
+    "at": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "tries": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "n": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "noCopy": {
+     "type": "boolean"
+    },
+    "author": {
+     "type": "string",
+     "maxLength": 80
+    }
+   }
+  }
+ },
+ "permissions": [
+  "state",
+  "presence"
+ ],
+ "guests": "none",
+ "starters": [
+  {
+   "key": "blank",
+   "name": {
+    "en": "Email",
+    "fr": "Email"
+   },
+   "elements": {}
+  }
+ ],
+ "maxBytes": 2097152
+}

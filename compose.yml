@@ -1,0 +1,37 @@
+# A project of its own: Office's deploy removes the containers of its project
+# that it does not know.
+name: ext-ctoup-inbox
+
+services:
+  ext-ctoup-inbox:
+    container_name: ext-ctoup-inbox
+    image: ${IMAGE:?the image to run}
+    restart: unless-stopped
+    # Over the 20 seconds the service takes to end what is at work.
+    stop_grace_period: 30s
+    ports: ["127.0.0.1:${PORT:?its port on the server}:8080"]
+    # It reaches mail servers by itself: 993, 465 and 587 going out.
+    networks: [extensions]
+    environment:
+      OFFICE_URL: ${OFFICE_URL:?the Offices it answers, such as https://*.office.example}
+      DATABASE_URL: ${DATABASE_URL:?its own role, on the database extensions}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?64 hexadecimal digits}
+      # All empty: nobody signs in with a provider, and a password still works.
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      MICROSOFT_CLIENT_ID: ${MICROSOFT_CLIENT_ID:-}
+      MICROSOFT_CLIENT_SECRET: ${MICROSOFT_CLIENT_SECRET:-}
+      MICROSOFT_TENANT: ${MICROSOFT_TENANT:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    mem_limit: 256m
+    memswap_limit: 256m
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+
+networks:
+  extensions:
+    external: true
