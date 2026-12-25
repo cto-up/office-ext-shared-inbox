@@ -175,4 +175,4 @@ It tries again after 20 seconds, then less and less often: every 5 minutes, or e
 
 ## License
 
-AGPLv3: see [LICENSE](LICENSE). Copyright (C) 2026 404Ville.
+AGPLv3: see [LICENSE](LICENSE). Copyright (C) 2026 CTO UP.
