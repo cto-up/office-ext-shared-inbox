@@ -11,6 +11,8 @@ import (
 	"time"
 
 	"github.com/cto-up/core-lib/pkg/shared/mailer/mailinbox"
+
+	"github.com/cto-up/office-ext-go/officeexttest"
 )
 
 const ana = "u-ana"
@@ -235,6 +237,22 @@ func TestErasingLeavesNothing_Integration(t *testing.T) {
 		+ (SELECT count(*) FROM {prefix}_messages) + (SELECT count(*) FROM {prefix}_seen) + (SELECT count(*) FROM {prefix}_counts) + (SELECT count(*) FROM {prefix}_deliveries)`); n != 0 {
 		t.Errorf("%d rows are left", n)
 	}
+}
+
+func TestErasingOneOrganizationLeavesTheOthers_Integration(t *testing.T) {
+	r := installed(t)
+	first := r.in
+	second := r.office.Install(answers())
+	r.in = second
+	r.read()
+	r.receive(letter{ID: "msg-1", Subject: "Hello"}, letter{ID: "msg-2", Headers: []string{"Precedence: bulk"}})
+	r.in = first
+	r.read()
+	officeexttest.EraseOne(t, first, second, func(in *officeexttest.Installation) int {
+		return r.number(`SELECT ((SELECT count(*) FROM {prefix}_mailboxes WHERE installation_id = $1) + (SELECT count(*) FROM {prefix}_threads WHERE installation_id = $1)
+			+ (SELECT count(*) FROM {prefix}_messages WHERE installation_id = $1) + (SELECT count(*) FROM {prefix}_seen WHERE installation_id = $1)
+			+ (SELECT count(*) FROM {prefix}_counts WHERE installation_id = $1))::int`, in.ID)
+	})
 }
 
 func TestLargeFilesAndFilesOfficeRefuses_Integration(t *testing.T) {

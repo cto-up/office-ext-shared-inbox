@@ -4,7 +4,7 @@ go 1.26.2
 
 require (
 	github.com/cto-up/core-lib v0.16.6
-	github.com/cto-up/office-ext-go v0.2.0
+	github.com/cto-up/office-ext-go v0.2.1-0.20261225175156-16c65cf1210f
 	github.com/emersion/go-imap/v2 v2.0.0-beta.8
 	github.com/emersion/go-message v0.18.2
 	github.com/emersion/go-sasl v0.0.0-20241020182733-b788ff22d5a6
