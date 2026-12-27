@@ -3,18 +3,25 @@
   "id": "com.ctoup.shared-inbox",
   "prefix": "ctoup_inbox",
   "for": "team",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "name": { "en": "Shared inbox", "fr": "Boîte partagée" },
   "description": {
     "en": "Your team's address feeds its board, and the team answers from the card.",
     "fr": "L'adresse de votre équipe alimente son tableau, et l'équipe répond depuis la carte."
   },
+  "author": "CTO UP",
   "icon": "inbox",
   "gets": [
     { "en": "Each new conversation is a card, with its text and its files", "fr": "Chaque nouvelle conversation devient une carte, avec son texte et ses fichiers" },
     { "en": "Everyone sees who takes care of which email", "fr": "Chacun voit qui s'occupe de quel email" },
     { "en": "Only what a person sends leaves, from your team's address", "fr": "Seul part ce qu'une personne envoie, depuis l'adresse de l'équipe" }
   ],
+  "category": "mail",
+  "source": "https://github.com/cto-up/office-ext-shared-inbox",
+  "keepsAboutPeople": {
+    "en": "No text, name or address of an email. Hashes of each email and of its sender, until a day after its card is deleted, or a year without an email. The sign-in of whoever connected the mailbox, encrypted, until the settings no longer use it.",
+    "fr": "Aucun texte, nom ni adresse d'un email. L'empreinte de chaque email et de son expéditeur, jusqu'au lendemain de la suppression de sa carte, ou un an sans email. La connexion de qui a relié la boîte, chiffrée, tant que les réglages s'en servent."
+  },
   "service": {
     "run": { "ours": "https://ctoup-inbox.ext.404ville.com" },
     "events": ["app.changed"],
